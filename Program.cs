@@ -36,8 +36,8 @@ class Labirinto
             meuLab[i, limit - 1] = '*';
         }
 
-        int x = random.Next(limit);
-        int y = random.Next(limit);
+        int x = random.Next(1,limit-1);
+        int y = random.Next(1,limit-1);
         meuLab[x, y] = 'Q'; 
     }
 
@@ -48,7 +48,31 @@ class Labirinto
 
         while (labirinto[i,j]!='Q'){
             labirinto[i,j]='v';
-            if (labirinto[i, j + 1] == '.')
+            if (labirinto[i, j + 1] == 'Q')
+            {
+                pilhaI.Push(i);
+                pilhaJ.Push(j);
+                j++;
+            }
+            else if (labirinto[i + 1, j] == 'Q')
+            {
+                pilhaI.Push(i);
+                pilhaJ.Push(j);
+                i++;    
+            }
+            else if(labirinto[i, j - 1] == 'Q')
+            {
+                pilhaI.Push(i);
+                pilhaJ.Push(j);
+                j--; 
+            }
+            else if(labirinto[i - 1, j] == 'Q')
+            {
+                pilhaI.Push(i);
+                pilhaJ.Push(j);
+                i--;
+            }
+            else if (labirinto[i, j + 1] == '.')
             {
                 pilhaI.Push(i);
                 pilhaJ.Push(j);
@@ -63,20 +87,34 @@ class Labirinto
                 pilhaI.Push(i);
                 pilhaJ.Push(j);
                 j--;
+            }else if (labirinto[i-1, j] == '.')
+            {
+                pilhaI.Push(i);
+                pilhaJ.Push(j);
+                i--;
             }
-            //else volta - pega o pop da pilha 
-            //i = pilhaI.pop
-            //se pilha vazio == impossivel achar
-
+            else
+            {
+                labirinto[i,j] = 'X';
+                if(pilhaI.Count == 0)
+                {
+                    Console.WriteLine("É impossível chegar ate o queijo....");
+                    break;
+                }
+                i=pilhaI.Pop();
+                j=pilhaJ.Pop();
+            }
             Thread.Sleep(300);
             Console.Clear();
             mostrarLabirinto(labirinto);
-            //printar pilha I(stack toString)
-            //printar pilha J
-        }
-    //mostrar posição final
+            
+            if(labirinto[i,j] == 'Q')
+            {
+                Console.WriteLine("O queijo foi encontrado na posição: "+i+","+j+".");
+            }
 
-        
+        }
+      
     }
 
     static void Main(string[] args)

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LabrintoModelo2026")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+37a28381e8c2ef0b7ee5866824b8a59d014a14cf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+53641164239f09bd65aa1aa5e5a5c75fdf38153e")]
 [assembly: System.Reflection.AssemblyProductAttribute("LabrintoModelo2026")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LabrintoModelo2026")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
